@@ -1,0 +1,42 @@
+Risultati nuovi, 22/12/2026
+Ricalcolati in Python sulle matrici salvate nel 2023, che non sono state cambiate.
+MATLAB non e' stato rieseguito.
+
+SVD prima    residuo ||b-A*x||/||b|| con il vecchio script, senza V (valore indicativo)
+SVD dopo     lo stesso residuo con lo script corretto
+Householder  errore ||x-x_hat||/||x||, uguale prima e dopo
+Givens       errore ||x-x_hat||/||x||, uguale prima e dopo
+             (nei vecchi grafici i nomi Householder e Givens erano scambiati)
+
+Matrici quadrate (matrici_quadrate.mat)
+ Righe  Colonne    SVD prima    SVD dopo   Householder      Givens
+    20       20         0.74     7.3e-16       6.0e-15     3.3e-15
+    30       30         0.70     7.0e-16       5.0e-15     5.4e-15
+    40       40         0.71     7.4e-16       9.4e-15     2.2e-14
+    50       50         0.90     8.1e-16       1.0e-14     1.9e-14
+    60       60         0.92     9.2e-16       1.7e-14     3.2e-14
+
+Sistemi sovradeterminati (matrici_sovradeterminate.mat)
+ Righe  Colonne    SVD prima    SVD dopo   Householder      Givens
+    20       10         1.00     4.2e-16       5.9e-16     1.1e-15
+    30       20         0.96     3.9e-16       2.1e-15     1.0e-15
+    40       30         0.68     6.4e-16       1.9e-15     2.1e-15
+    50       40         0.83     6.4e-16       3.7e-15     4.7e-15
+    60       50         0.83     7.2e-16       8.4e-15     1.1e-14
+
+File matrici_sottodeterminate.mat: in realta' ha piu' righe che colonne
+ Righe  Colonne    SVD prima    SVD dopo   Householder      Givens
+    20       10         0.89     2.3e-16       4.9e-16     8.3e-16
+    30       20         0.75     5.3e-16       1.3e-15     2.3e-15
+    40       30         0.83     7.1e-16       2.6e-15     4.9e-15
+    50       40         0.99     7.2e-16       4.0e-15     6.8e-15
+    60       50         0.95     8.6e-16       5.1e-15     6.9e-15
+
+Sistemi sottodeterminati veri: le stesse matrici trasposte, x da matrici_quadrate.mat
+Householder e Givens: qui e' il residuo, perche' le soluzioni sono infinite. SVD prima: non era stato provato
+ Righe  Colonne    SVD prima    SVD dopo   Householder      Givens
+    10       20            -     3.1e-16       1.5e-16     1.7e-16
+    20       30            -     9.7e-16       8.2e-15     1.3e-14
+    30       40            -     8.3e-16       1.4e-16     4.6e-16
+    40       50            -     9.0e-16       2.6e-16     3.8e-16
+    50       60            -     1.3e-15       2.0e-16     4.6e-16
